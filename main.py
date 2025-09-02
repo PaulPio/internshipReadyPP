@@ -1,72 +1,95 @@
-import streamlit as st
-import plotly.express as px
+message = "welcome to CIS"
+print(message)
+print(type(message))
+print(type(2025))
+print(type(3.14))
+print(type(3==6/2))
+
+first_name = "John"
+last_name = "Doe"
+print(first_name + " " + last_name)
+print(first_name + last_name)
+print(first_name,last_name)
+
+
+a = 2
+b= 3
+print(a+b) #addition
+print(a-b) #subtraction
+print(a*b) #multiplication
+print(a/b) #division
+print(a%b) #modulus (remainder of division)
+print(a**b) #exponentiation
+print(a//b) #integer division
+
+
+professor = ["Richard", "Kianoosh", "Debra","Leo","Jason","Sadjadi"]
+
+print(type(professor))
+
+print(professor)
+
+print(professor[0])
+
+print(professor[-2])
+
+print(professor[1:4]) #accesing elements from 1 to 4
+
+print(professor[2:]) #accessing elements from index 2 to the end
+
+print(professor[:3]) #accessing elements from the start to index 3
+
+print(professor[:]) #accessing all elements, copy of the list
+
+professor.append("Agoritza") #adding an element to the list
+print(professor)
+
+
+professor.extend(["Bob", "Greg","Alice"]) #adding multiple elements to the list
+print(professor)
+professor.remove("Leo") #removing an element from the list
+print(professor)   
+
+x=professor.pop() #removing the last element from the list
+print(x)
+
+y=professor.index("Debra") #finding the index of an element
+print(y)
+
+z = professor.count("Debra") #counting occurrences of an element
+print(z)
+
+professor.reverse() #reversing the list
+print(professor)
+
+professor.sort() #sorting the list in ascending order
+print(professor)
+
+for i in professor:
+   # print(i.title()) #printing each element in the list with the first letter capitalized
+    if len(i)>4:
+        print(i.lower()) #printing the element in lowercase if its length is greater than 4
+    else:
+        print(i.upper())
+
+
+print("FIU") #printing FIU after each name
+
+
+#Dictionaries, key-value pairs in curly braces {} , mutable data types
+
+water_Data = {
+    "date" : ["2025/09/02","09/03/2025","09/04/2025"],
+    "location" : "Miami",
+    "temperature" : [85,92.3,55.6],
+    "oxygenConcentration": [8.1,7.5,9.0],
+}
+
+print (water_Data)
+
+
 import pandas as pd
 
-st.set_page_config(page_title="Dashboard",
-                   layout="wide")
-
-st.title("Water Quality Data Dashboard")
-st.subheader("Visualization Tool for Biscayne Bay Water Quality using Aquatic Robots")
-
-uploaded_file = st.sidebar.file_uploader("Choose a csv file")
-st.sidebar.info("If no CSV file is uploaded, a default one will be displayed.")
-
-if uploaded_file is not None:
-    df = pd.read_csv(uploaded_file)
-else:
-    df = pd.read_csv("biscayne_bay_dataset_oct_2021-1.csv")
-
-maps, linePlot, scatterPlot, threeDPlot, tables = st.tabs([
-    "Interactive Map",
-    "Line Chart",
-    "Correlation",
-    "3D Chart",
-    "Tables"
-])
-
-with scatterPlot:
-    st.subheader("Scatter Plots for the Water Parameters")
-    fig = px.scatter(df,
-                     x="Salinity (ppt)",
-                     y="Temperature (Celsius)", #Added the full name of the temperature scale
-                     color = "ODO (mg/L)")
-    st.plotly_chart(fig)
-
-with linePlot:
-    st.subheader("Line Chart")
-
-    col1, col2 = st.columns([2,5])
-    with col1:
-        color = st.color_picker("Choose a color","#081E3F")
-    with col2:
-        fig2 = px.line(df,
-                       x=df.index,
-                       y="ODO (mg/L)")
-        fig2.update_traces(line_color=color)
-        st.plotly_chart(fig2)
-
-with maps:
-    st.subheader("Maps")
-    fig3 = px.scatter_mapbox(df,
-                             lat="latitude",
-                             lon="longitude",
-                             mapbox_style="open-street-map",
-                             zoom=17,
-                             hover_data=df)
-    st.plotly_chart(fig3)
-
-with threeDPlot:
-    st.subheader("3D Visualization")
-    fig4 = px.scatter_3d(df,
-                         x="longitude",
-                         y="latitude",
-                         z="Total Water Column (m)")
-    fig4.update_scenes(zaxis_autorange="reversed")
-    st.plotly_chart(fig4)
-
-with tables:
-    st.subheader("Raw Data")
-    st.dataframe(df)
-    st.divider()
-    st.subheader("Descriptive Statistics")
-    st.dataframe(df.describe())
+df = pd.DataFrame(water_Data) #creating a dataframe from the dictionary
+print(df) #creating a dataframe from the dictionary
+#Sets, unordered collection of unique elements in curly braces {}, mutable data types

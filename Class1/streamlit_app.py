@@ -4,6 +4,8 @@ import pandas as pd
 
 import plotly.express as px #import plotly express library as px
 
+import numpy 
+
 st.set_page_config(page_title="Water Quality Dashboard", layout="wide") # Set the page configuration
 
 st.title("Water Quality Dashboard") # Set the title of the app   

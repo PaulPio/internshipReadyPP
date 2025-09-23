@@ -1,4 +1,5 @@
 from flask import Flask, jsonify
+import requests
 
 app = Flask(__name__)
 
@@ -19,12 +20,14 @@ def index():
         <li><a href="/api/health">/api/health</a></li>
         <li><a href="/api/items">/api/items</a></li>
         <li><a href="/api/items/1">/api/items/1</a></li>
+        <li><a href="/api/request">/api/request</a></li>
+        
     </ul>
     """
 
 @app.route("/api/health", methods=["GET"])
-def health():
-    return jsonify({"status": "ok"}), 200
+def health(): 
+    return jsonify({"status": "ok"}), 200 # 200 code for success, 404 is for failure
 
 
 @app.route("/api/items", methods=["GET"])
@@ -34,11 +37,19 @@ def list_items():
 
 @app.route("/api/items/<int:item_id>", methods=["GET"])
 def get_item(item_id):
+    """
+    Get a specific item by its ID.
+    :param item_id: The ID of the item to retrieve.
+    :return: The item if found, otherwise a 404 error.
+    """
     for item in DATA:
         if item["id"] == item_id:
             return jsonify(item), 200
     return jsonify({"error": "not found"}), 404
 
+@app.route("/api/request", methods=["GET"])
+def request():
+    return jsonify(DATA["campus"]), 200
 
 
 if __name__ == "__main__":
